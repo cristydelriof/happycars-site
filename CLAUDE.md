@@ -4,6 +4,7 @@
 
 - **Happy Cars Auto Repair**, 2622 Old Lebanon Rd, Suite B, Nashville, TN 37214 (Donelson)
 - Tone: calm and understated. Don't call the shop "honest" or "trustworthy" in our own words; let the customer reviews say it.
+  Don't promise same-day repairs or specific turnaround times.
 - Phone: (615) 400-6967
 - Family-owned; owner Romel Del Rio, 20 years of experience. Cash and card accepted. Across the street from Party Fowl.
 - Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed (from the Google listing)
