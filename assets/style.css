@@ -48,11 +48,11 @@ header.site .wrap { display: flex; align-items: center; gap: 24px; height: 72px;
 .logo-text { font-weight: 800; font-size: 1.1rem; line-height: 1.1; letter-spacing: -.01em; }
 .logo-text small { display: block; font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; }
 nav.main ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
-nav.main a, nav.main .soon { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; font-size: .96rem; }
+nav.main a, nav.main .soon { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; font-size: .96rem; white-space: nowrap; }
 nav.main a:hover { background: var(--soft); color: var(--ink); }
 nav.main a[aria-current="page"] { color: var(--ink); background: var(--soft); }
 nav.main .soon { color: #9aa0aa; cursor: default; }
-.badge { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--soft); color: var(--muted); border: 1px solid var(--line); padding: 2px 7px; border-radius: 999px; }
+.badge { white-space: nowrap;  font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--soft); color: var(--muted); border: 1px solid var(--line); padding: 2px 7px; border-radius: 999px; }
 .header-call { white-space: nowrap; }
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
 
@@ -230,3 +230,23 @@ footer.site .fine { border-top: 1px solid var(--line); margin-top: 36px; padding
 .car-track.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 @media (hover: hover) { .car-track { cursor: grab; } }
 .car-count { font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6.5em; }
+
+/* Header fit: keep menu labels on one line; hide the header call button when space runs out,
+   and switch to the ☰ menu below 920px (the call button comes back beside it). */
+@media (max-width: 1120px) { .header-call { display: none; } }
+@media (max-width: 920px) {
+  .menu-btn { display: block; }
+  nav.main { position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); display: none; box-shadow: 0 12px 24px -16px rgba(0,0,0,.25); }
+  nav.main.open { display: block; }
+  nav.main ul { flex-direction: column; align-items: stretch; padding: 10px 14px 16px; }
+  nav.main a, nav.main .soon { padding: 12px 14px; }
+  header.site .wrap { gap: 12px; }
+  .logo { margin-right: auto; }
+}
+@media (min-width: 721px) and (max-width: 920px) { .header-call { display: inline-flex; order: 2; } .menu-btn { order: 3; } }
+.car-nav { flex-wrap: wrap; row-gap: 10px; }
+header.site .wrap { max-width: 1280px; }
+.logo { flex: none; }
+.logo-text small { white-space: nowrap; }
+nav.main ul { gap: 2px; }
+nav.main a, nav.main .soon { padding-inline: 12px; }
