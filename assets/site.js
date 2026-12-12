@@ -1,16 +1,21 @@
 // ===== EDIT ME =====
-// Google reviews shown in the home-page carousel. Quote customers' EXACT words from Google.
-// "…" marks where part of a long review was left out. Never reword a review.
+// Reviews shown in the home-page carousel, in this order. Quote customers' EXACT words; never reword.
+// "…" marks where part of a review was left out. `name` is optional (some directories don't show it).
+// Sources: Google reviews via the Google listing, the Yelp review via Yelp, the unnamed ones via Loc8NearMe.
 const REVIEWS = [
-  { name: "Kacee C.", date: "Oct 2025", text: "…he was our saving Grace today. He is completely knowledgeable, honest, kind and reasonable! We are traveling from Minnesota through to Nashville. … diagnosed the problem quickly and efficiently. … highly highly recommend!!" },
-  { name: "Nettie G.", date: "Apr 2025", text: "I called before going to get a quote for a pre-purchase inspection on a used car we were buying. He quoted me $50. … He was super kind, incredibly friendly, and very very helpful. He didn’t have to do the extra stuff but he did. And it was still $50. Didn’t pressure us into any extra stuff… 12/10 experience." },
-  { name: "Mary L.", date: "Aug 2025", text: "This guy is great honest and caring he’s worked on 2 of my vehicles did great job they weren’t easy fixes but he did it Thank you so much if you want an honest hard working guy this is the place. Thanks again" },
-  { name: "Michael D.", date: "Jun 2025", text: "Got to my problem and fixed it in one day! Super friendly and great prices!! Highly recommend!!" },
-  { name: "Cj J.", date: "Jun 2025", text: "Very good guy\nVery upfront and honest\n… he deserves this right here\nAppreciative man" },
+  { source: "Customer review", date: "Jun 2026", text: "Romel at Happy Cars was the best interaction I have ever had with a mechanic and an auto shop! He was 100% transparent with what needed to be done, very quick, and extremely efficient. He made my car like new again, and I will only go to Romel for any car troubles!" },
+  { name: "Kacee C.", source: "Google", date: "Oct 2025", text: "I believe that his name is Rommel, but he was our saving Grace today. He is completely knowledgeable, honest, kind and reasonable! We are traveling from Minnesota through to Nashville. He save the day and diagnosed the problem quickly and efficiently. We are so grateful and feeling very blessed by him and his business. I’m praying that him, and his business are completely and abundantly blessed highly highly recommend!!" },
+  { name: "Nettie G.", source: "Google", date: "Apr 2025", text: "I called before going to get a quote for a pre-purchase inspection on a used car we were buying. He quoted me $50. Once we arrived, he test drove it, checked the engine, and told us it was good to go. He asked us about the car and kicked into Dad Mode? And started googling to see if we were getting a good price for our used car. He was super kind, incredibly friendly, and very very helpful. He didn’t have to do the extra stuff but he did. And it was still $50. Didn’t pressure us into any extra stuff, which is a huge pet peeve of mine with mechanics. 12/10 experience." },
+  { source: "Customer review", date: "Jul 2026", text: "Anytime any of our cars need work, we go to Romel. We always get great service at great prices and he’s very knowledgeable! I wouldn’t hesitate at all to recommend him to anyone!" },
+  { source: "Customer review", date: "Apr 2026", text: "Yep, just another 5 star review. The guy has a masters in customer service and knows how to fix a car. He replaced a rear spring in my Audi Q7 and got us back on the road to Florida in no time. Perfect!" },
+  { name: "Mary L.", source: "Google", date: "Aug 2025", text: "This guy is great honest and caring he’s worked on 2 of my vehicles did great job they weren’t easy fixes but he did it Thank you so much if you want an honest hard working guy this is the place. Thanks again" },
+  { name: "Michael D.", source: "Google", date: "Jun 2025", text: "Got to my problem and fixed it in one day! Super friendly and great prices!! Highly recommend!!" },
+  { name: "Michelle N.", source: "Yelp", date: "Nov 2023", text: "Needed some repair on my Jeep and was able to get same day service. The repair cost was very reasonable with great customer service. I'll be returning if I need anymore repairs." },
+  { name: "Cj J.", source: "Google", date: "Jun 2025", text: "Very good guy\nVery upfront and honest\n… he deserves this right here\nAppreciative man" },
 ];
 
 // Shop hours in Nashville time (0 = Sunday). [open, close] in minutes after midnight.
-// If these change, also update the hours tables and footers in the HTML pages.
+// If these change, also update the hours charts and footers in the HTML pages.
 const HOURS = {
   0: null,
   1: [510, 1080], 2: [510, 1080], 3: [510, 1080], 4: [510, 1080], 5: [510, 1080],
@@ -53,7 +58,7 @@ function updateStatus() {
     el.innerHTML = `<span class="dot ${isOpen ? "open" : "closed"}"></span>${text}`;
     el.hidden = false;
   });
-  document.querySelectorAll(`.hours tr[data-day="${day}"]`).forEach((tr) => tr.classList.add("today"));
+  document.querySelectorAll(`.week .row[data-day="${day}"]`).forEach((r) => r.classList.add("today"));
 }
 
 function esc(s) {
@@ -65,11 +70,15 @@ function initCarousel() {
   if (!root || !REVIEWS.length) return;
   const track = root.querySelector(".car-track");
   const dots = root.querySelector(".car-dots");
+  const count = root.querySelector(".car-count");
+  const n = REVIEWS.length;
+
   track.innerHTML = REVIEWS.map((r, i) => `
-    <figure class="slide" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${REVIEWS.length}">
+    <figure class="slide" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${n}">
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-      <blockquote>“${esc(r.text)}”</blockquote>
-      <figcaption><span class="avatar" aria-hidden="true">${esc(r.name[0])}</span><span><strong>${esc(r.name)}</strong>Google review${r.date ? " · " + esc(r.date) : ""}</span></figcaption>
+      <blockquote><p>“${esc(r.text)}”</p></blockquote>
+      <button class="more-btn" type="button" hidden>Read more</button>
+      <figcaption><span class="avatar" aria-hidden="true">${r.name ? esc(r.name[0]) : "★"}</span><span><strong>${esc(r.name || r.source)}</strong>${r.name ? esc(r.source) + " review · " : ""}${esc(r.date)}</span></figcaption>
     </figure>`).join("");
   dots.innerHTML = REVIEWS.map((_, i) => `<button type="button" role="tab" aria-label="Show review ${i + 1}"></button>`).join("");
   root.hidden = false;
@@ -77,41 +86,85 @@ function initCarousel() {
   const slides = [...track.children];
   const dotBtns = [...dots.children];
   let current = 0;
-  const step = () => slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+
+  // "Read more" only on reviews that are cut off.
+  const fitMore = () => slides.forEach((s) => {
+    const q = s.querySelector("blockquote"), b = s.querySelector(".more-btn");
+    if (s.classList.contains("open")) return;
+    b.hidden = q.scrollHeight <= q.clientHeight + 2;
+  });
+  slides.forEach((s) => s.querySelector(".more-btn").addEventListener("click", (e) => {
+    const open = s.classList.toggle("open");
+    e.currentTarget.textContent = open ? "Show less" : "Read more";
+    stop();
+  }));
+
+  const perView = () => Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width));
+  const lastStart = () => Math.max(0, n - perView());
+  const left = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
   const go = (i) => {
-    current = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[current].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+    const last = lastStart();
+    current = i > last ? 0 : i < 0 ? last : i;
+    track.scrollTo({ left: left(current), behavior: reduce ? "auto" : "smooth" });
   };
   const sync = () => {
-    const maxLeft = track.scrollWidth - track.clientWidth;
-    current = track.scrollLeft >= maxLeft - 4 ? slides.length - 1 : Math.round(track.scrollLeft / step());
-    dotBtns.forEach((d, k) => d.setAttribute("aria-selected", k === current));
+    const x = track.scrollLeft;
+    let best = 0;
+    slides.forEach((s, k) => { if (Math.abs(left(k) - x) < Math.abs(left(best) - x)) best = k; });
+    if (x >= track.scrollWidth - track.clientWidth - 4) best = lastStart();
+    current = best;
+    const pv = perView();
+    dotBtns.forEach((d, k) => d.setAttribute("aria-selected", k >= current && k < current + pv));
+    count.textContent = pv > 1 ? `${current + 1}–${Math.min(n, current + pv)} of ${n}` : `${current + 1} of ${n}`;
   };
-  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
-  root.querySelector(".prev").addEventListener("click", () => go(current - 1));
-  root.querySelector(".next").addEventListener("click", () => go(current + 1));
-  dotBtns.forEach((d, k) => d.addEventListener("click", () => go(k)));
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+  root.querySelector(".prev").addEventListener("click", () => { stop(); go(current - 1); });
+  root.querySelector(".next").addEventListener("click", () => { stop(); go(current + 1); });
+  dotBtns.forEach((d, k) => d.addEventListener("click", () => { stop(); go(Math.min(k, lastStart())); }));
   track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") go(current + 1);
-    if (e.key === "ArrowLeft") go(current - 1);
+    if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(current - 1); }
   });
-  sync();
 
-  // Auto-advance every 7s; pauses on hover/focus/touch and for reduced-motion users.
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1) {
-    let timer = null;
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); timer = setInterval(() => {
-      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
-      go(atEnd ? 0 : current + 1);
-    }, 7000); };
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", start);
-    track.addEventListener("touchstart", stop, { passive: true });
-    start();
-  }
+  // Drag with a mouse on desktop (touch already swipes natively).
+  let drag = null;
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.target.closest("button")) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    track.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drag) return;
+    track.classList.remove("dragging");
+    if (drag.moved) { stop(); sync(); go(current); }
+    drag = null;
+  });
+
+  // Auto-advance every 6s while visible; stops for good once someone interacts.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null, touched = false, visible = false;
+  function stop() { touched = true; clearInterval(timer); timer = null; }
+  const pause = () => { clearInterval(timer); timer = null; };
+  const play = () => { if (reduce || touched || !visible || timer) return; timer = setInterval(() => go(current + 1), 6000); };
+  root.addEventListener("mouseenter", pause);
+  root.addEventListener("mouseleave", play);
+  root.addEventListener("focusin", pause);
+  track.addEventListener("touchstart", stop, { passive: true });
+  document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }, { threshold: 0.4 });
+  io.observe(root);
+
+  const ro = new ResizeObserver(() => { fitMore(); sync(); });
+  ro.observe(track);
+  fitMore();
+  sync();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

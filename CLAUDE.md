@@ -20,10 +20,14 @@
   bump `N` in every HTML file whenever either file changes, so browsers don't mix old styles with new pages.
 - The phone number is written directly into each page (header, hero, visit section, footer, mobile call bar).
   If it changes, search and replace `400-6967` and `+16154006967` across all HTML files.
-- The header, footer and visit section are repeated in every page; keep them in sync when editing.
+- The header, footer, hours chart and closing call band are repeated in every page; keep them in sync when editing.
+- Design: logo yellow (#f7e600) and ink (#16171b), red only as a small accent; Rubik font. The home hero is an inline
+  SVG illustration of the shop (bays, sign, red car). Hours are drawn as bars on a 7am–7pm scale
+  (`left`/`width` are % of that 12-hour span).
 - Settings at the top of `assets/site.js` (the `EDIT ME` block):
-  - `REVIEWS`: Google reviews for the home-page carousel, `{ name, date, text }`. Use the reviewer's **exact**
-    wording from Google; "…" marks left-out parts. Never invent or paraphrase reviews.
+  - `REVIEWS`: the home-page carousel, `{ name?, source, date, text }`, shown in list order. Use the reviewer's **exact**
+    wording; "…" marks left-out parts. Never invent or paraphrase reviews. Current set: 5 Google reviews (read via
+    Birdeye, which mirrors the Google listing), 1 Yelp review (Michelle N.), 3 recent unnamed reviews from Loc8NearMe.
   - `HOURS`: drives the "Open now" badge and highlights today's row. If hours change, update both
     `HOURS` and the hours tables in the HTML pages.
 - `CNAME` holds `happycarsnashville.com` for GitHub Pages. Never delete it.
