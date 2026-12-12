@@ -250,3 +250,12 @@ header.site .wrap { max-width: 1280px; }
 .logo-text small { white-space: nowrap; }
 nav.main ul { gap: 2px; }
 nav.main a, nav.main .soon { padding-inline: 12px; }
+
+/* Local note + FAQ */
+.nearby { margin: 18px 0 0; color: var(--muted); }
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
+.faq div { padding: 22px 0; border-top: 1px solid var(--line); }
+.faq dt { font-weight: 700; color: var(--ink); margin-bottom: 6px; font-size: 1.05rem; }
+.faq dd { margin: 0; color: var(--muted); }
+.faq a { color: var(--ink); font-weight: 700; }
+@media (max-width: 720px) { .faq { grid-template-columns: minmax(0, 1fr); } }

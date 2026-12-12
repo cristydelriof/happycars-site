@@ -50,3 +50,14 @@
 - [ ] When parking launches: build out `parking.html`, link it in the nav, add it back to `sitemap.xml`
 - [ ] Enforce HTTPS on GitHub Pages
 - [ ] Keep the Google Business Profile in step with the site (hours, phone, website link)
+
+## SEO (Google)
+
+- Target searches: "auto repair Donelson", "mechanic Donelson Nashville", "car repair Nashville 37214" and similar.
+- Page titles lead with "Auto Repair (Services) in Donelson, Nashville TN". Keep "Donelson" and "Nashville" in titles, H1s and descriptions.
+- Structured data (JSON-LD `AutoRepair`) is in the head of index.html and services.html: keep both copies identical, and keep
+  name, address, phone and hours exactly matching the Google Business Profile. services.html also has `FAQPage` data that must
+  match the visible FAQ.
+- No self-written review/rating markup (Google ignores or penalizes self-serving review stars).
+- Bump `<lastmod>` in sitemap.xml when page content changes.
+
