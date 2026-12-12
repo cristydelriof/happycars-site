@@ -43,13 +43,12 @@
 - GitHub Pages serves `main` of `cristydelriof/happycars-site`. Every push to `main` deploys within a minute or two.
 - **Rule: after every change, commit and push straight to `main`.** No branches or pull requests needed.
 - The old auto-push LaunchAgent (`com.happycars.autopush`) is retired. Don't reinstall it.
-- HTTPS: "Enforce HTTPS" in the repo's Pages settings is to be turned on once GitHub's certificate is ready.
 
 ## Open TODOs (search the code for `TODO`)
 
 - [ ] Have the shop double-check the services list on `services.html`
 - [ ] When parking launches: build out `parking.html`, link it in the nav, add it back to `sitemap.xml`
-- [ ] Enforce HTTPS on GitHub Pages
+- [x] Enforce HTTPS on GitHub Pages (http and www both redirect to https://happycarsnashville.com)
 - [ ] Keep the Google Business Profile in step with the site (hours, phone, website link)
 
 ## SEO (Google)
