@@ -79,7 +79,8 @@ nav.main .soon { color: #9aa0aa; cursor: default; }
 .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; }
 .hero h1 .hl { background: linear-gradient(transparent 64%, var(--brand) 64%); padding: 0 .08em; }
 .hero .status { margin-bottom: 22px; background: #fff; border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
-.trust { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; padding: 0; list-style: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.trust { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 40px; margin-top: 34px; padding: 0; list-style: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+@media (max-width: 520px) { .trust { grid-template-columns: max-content; } }
 .trust li { display: flex; align-items: center; gap: 8px; }
 .trust svg { width: 18px; height: 18px; stroke: var(--ok); flex: none; }
 .hero-logo { width: 100%; max-width: 320px; margin-inline: auto; filter: drop-shadow(0 18px 28px rgba(0,0,0,.14)); }
