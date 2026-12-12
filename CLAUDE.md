@@ -16,7 +16,8 @@
 ## How the site works
 
 - Plain static HTML/CSS/JS, no build step. Pages: `index.html`, `services.html`, `parking.html`, `404.html`
-- All styles in `assets/style.css`; all behaviour in `assets/site.js`
+- All styles in `assets/style.css`; all behaviour in `assets/site.js`. Pages load them as `style.css?v=N` / `site.js?v=N`:
+  bump `N` in every HTML file whenever either file changes, so browsers don't mix old styles with new pages.
 - The phone number is written directly into each page (header, hero, visit section, footer, mobile call bar).
   If it changes, search and replace `400-6967` and `+16154006967` across all HTML files.
 - The header, footer and visit section are repeated in every page; keep them in sync when editing.
