@@ -4,20 +4,25 @@
 
 - **Happy Cars Auto Repair**, 2622 Old Lebanon Rd, Suite B, Nashville, TN 37214 (Donelson)
 - Pitch: honest diagnostics, fair prices, no upselling
-- Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed. Not yet confirmed with the shop.
-- Also offers vehicle parking at the shop (details not yet known)
+- Phone: (615) 400-6967
+- Family-owned; owner Romel Del Rio, 20 years of experience. Cash and card accepted. Across the street from Party Fowl.
+- Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed (from the Google listing)
+- Services (from public listings): diagnostics, brakes, oil changes/maintenance/tune-ups/tire rotations, engine (timing belts),
+  transmission, pre-purchase inspections, general mechanical repair
+- Parking: **coming soon, not operating.** The nav shows "Parking · Coming soon" as plain text, not a link.
+  `parking.html` is a noindex "coming soon" page kept only for old links; it's not in the sitemap.
 - Domain registered at Porkbun; DNS points to GitHub Pages
 
 ## How the site works
 
 - Plain static HTML/CSS/JS, no build step. Pages: `index.html`, `services.html`, `parking.html`, `404.html`
 - All styles in `assets/style.css`; all behaviour in `assets/site.js`
+- The phone number is written directly into each page (header, hero, visit section, footer, mobile call bar).
+  If it changes, search and replace `400-6967` and `+16154006967` across all HTML files.
+- The header, footer and visit section are repeated in every page; keep them in sync when editing.
 - Settings at the top of `assets/site.js` (the `EDIT ME` block):
-  - `PHONE`: shop phone. While it is `""`, every element marked `data-phone` stays hidden, and the
-    directions button becomes the primary button. Elements marked `data-phone-text` show the number.
-  - `REVIEWS`: Google reviews for the home-page carousel, `{ name, text, source }`. The carousel stays
-    hidden while the list is empty. Use the reviewer's **exact** wording from Google, and only with the shop's OK.
-    Never invent or paraphrase reviews.
+  - `REVIEWS`: Google reviews for the home-page carousel, `{ name, date, text }`. Use the reviewer's **exact**
+    wording from Google; "…" marks left-out parts. Never invent or paraphrase reviews.
   - `HOURS`: drives the "Open now" badge and highlights today's row. If hours change, update both
     `HOURS` and the hours tables in the HTML pages.
 - `CNAME` holds `happycarsnashville.com` for GitHub Pages. Never delete it.
@@ -33,10 +38,7 @@
 
 ## Open TODOs (search the code for `TODO`)
 
-- [ ] Shop phone number → `PHONE` in `assets/site.js`
-- [ ] Confirm the services list on `services.html` with the shop
-- [ ] Add real Google reviews → `REVIEWS` in `assets/site.js` (candidate reviewers are listed in comments there)
-- [ ] Parking details (price, vehicle types, security, how to reserve) on `parking.html`
-- [ ] Confirm hours
+- [ ] Have the shop double-check the services list on `services.html`
+- [ ] When parking launches: build out `parking.html`, link it in the nav, add it back to `sitemap.xml`
 - [ ] Enforce HTTPS on GitHub Pages
 - [ ] Keep the Google Business Profile in step with the site (hours, phone, website link)
