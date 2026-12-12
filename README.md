@@ -1,6 +1,6 @@
 # Happy Cars Auto Repair website
 
-Static site for Happy Cars Auto Repair, 2622 Old Lebanon Rd, Suite B, Nashville, TN 37214.
+Static site for Happy Cars Auto Repair, 2622 Old Lebanon Pike, Suite B, Nashville, TN 37214.
 It's served by GitHub Pages at https://happycarsnashville.com. Every push to `main` deploys automatically.
 
 ## Structure

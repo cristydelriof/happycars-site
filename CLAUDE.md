@@ -2,7 +2,7 @@
 
 ## The business
 
-- **Happy Cars Auto Repair**, 2622 Old Lebanon Rd, Suite B, Nashville, TN 37214 (Donelson)
+- **Happy Cars Auto Repair**, 2622 Old Lebanon Pike, Suite B, Nashville, TN 37214 (Donelson)
 - Tone: calm and understated. Don't call the shop "honest" or "trustworthy" in our own words; let the customer reviews say it.
   Don't promise same-day repairs or specific turnaround times.
 - Phone: (615) 400-6967
