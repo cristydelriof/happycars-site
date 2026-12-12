@@ -46,7 +46,7 @@ header.site .wrap { display: flex; align-items: center; gap: 24px; height: 72px;
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
 .logo img { width: 44px; height: 44px; flex: none; }
 .logo-text { font-weight: 800; font-size: 1.1rem; line-height: 1.1; letter-spacing: -.01em; }
-.logo-text small { display: block; font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.logo-text small { display: block; font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; }
 nav.main ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
 nav.main a, nav.main .soon { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; font-size: .96rem; }
 nav.main a:hover { background: var(--soft); color: var(--ink); }
