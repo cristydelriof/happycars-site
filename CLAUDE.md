@@ -7,6 +7,7 @@
   Don't promise same-day repairs or specific turnaround times.
 - Phone: (615) 400-6967
 - Family-owned; owner Romel Del Rio, 20 years of experience. Cash and card accepted. Across the street from Party Fowl.
+- Facebook: https://www.facebook.com/HappyCarsRomel/ (linked in the footer and in `sameAs`)
 - Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed (from the Google listing)
 - Services (from public listings): diagnostics, brakes, oil changes/maintenance/tune-ups/tire rotations, engine (timing belts),
   transmission, pre-purchase inspections, general mechanical repair
@@ -54,7 +55,8 @@
 ## SEO (Google)
 
 - Target searches: "auto repair Donelson", "mechanic Donelson Nashville", "car repair Nashville 37214" and similar.
-- Page titles lead with "Auto Repair (Services) in Donelson, Nashville TN". Keep "Donelson" and "Nashville" in titles, H1s and descriptions.
+- Home title leads with the brand ("Happy Cars Auto Repair | Auto Repair in Donelson, Nashville TN") so brand searches find it;
+  other titles lead with "Auto Repair (Services) in Donelson, Nashville TN". index.html also has `WebSite` JSON-LD (site name). Keep "Donelson" and "Nashville" in titles, H1s and descriptions.
 - Structured data (JSON-LD `AutoRepair`) is in the head of index.html and services.html: keep both copies identical, and keep
   name, address, phone and hours exactly matching the Google Business Profile. services.html also has `FAQPage` data that must
   match the visible FAQ.
