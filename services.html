@@ -40,11 +40,12 @@
   </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="topbar">
   <div class="wrap">
     <span class="status" data-status>Mon–Fri 8:30am–6pm · Sat 8:30am–5pm</span>
-    <span>2622 Old Lebanon Rd, Suite B · <!-- TODO: real phone --><a href="tel:+16150000000">(615) 000-0000</a></span>
+    <span>2622 Old Lebanon Rd, Suite B<a data-phone hidden href="tel:+16150000000"> · <span data-phone-text>(615) 000-0000</span></a></span>
   </div>
 </div>
 
@@ -65,7 +66,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="page-head">
     <div class="wrap">
       <span class="eyebrow">Services &amp; Contact</span>
@@ -107,10 +108,10 @@
           <tr data-day="0"><td>Sunday</td><td>Closed</td></tr>
         </table>
         <p style="margin-top:24px"><strong>Address</strong><br>2622 Old Lebanon Rd, Suite B<br>Nashville, TN 37214</p>
-        <p><strong>Phone</strong><br><a href="tel:+16150000000">(615) 000-0000</a></p>
+        <p data-phone hidden><strong>Phone</strong><br><a href="tel:+16150000000" data-phone-text>(615) 000-0000</a></p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="tel:+16150000000">Call the shop</a>
-          <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=2622+Old+Lebanon+Rd+Suite+B+Nashville+TN+37214" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-primary" data-phone hidden href="tel:+16150000000">Call the shop</a>
+          <a class="btn btn-secondary" data-directions href="https://www.google.com/maps/dir/?api=1&destination=2622+Old+Lebanon+Rd+Suite+B+Nashville+TN+37214" target="_blank" rel="noopener">Get directions</a>
         </div>
       </div>
       <iframe class="map" title="Map to Happy Cars Auto Repair" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -120,13 +121,19 @@
 </main>
 
 
+<div class="actionbar" aria-label="Quick actions">
+  <a data-phone hidden href="tel:+16150000000"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>Call</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2622+Old+Lebanon+Rd+Suite+B+Nashville+TN+37214" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+  <a href="services.html#contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</a>
+</div>
+
 <footer class="site">
   <div class="wrap">
     <div class="cols">
       <div>
         <h3>Happy Cars Auto Repair</h3>
         <p>2622 Old Lebanon Rd, Suite B<br>Nashville, TN 37214</p>
-        <p><a href="tel:+16150000000">(615) 000-0000</a></p>
+        <p data-phone hidden><a href="tel:+16150000000" data-phone-text>(615) 000-0000</a></p>
       </div>
       <div>
         <h3>Hours</h3>

@@ -40,11 +40,12 @@
   </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="topbar">
   <div class="wrap">
     <span class="status" data-status>Mon–Fri 8:30am–6pm · Sat 8:30am–5pm</span>
-    <span>2622 Old Lebanon Rd, Suite B · <!-- TODO: real phone --><a href="tel:+16150000000">(615) 000-0000</a></span>
+    <span>2622 Old Lebanon Rd, Suite B<a data-phone hidden href="tel:+16150000000"> · <span data-phone-text>(615) 000-0000</span></a></span>
   </div>
 </div>
 
@@ -65,7 +66,7 @@
   </div>
 </header>
 
-<main><section class="page-head" style="padding:96px 0"><div class="wrap"><span class="eyebrow">404</span><h1>That page took a wrong turn.</h1><p class="lead">The page you're looking for isn't here.</p><div class="btn-row"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-secondary" href="/services.html">Services &amp; Contact</a></div></div></section></main>
+<main id="main"><section class="page-head" style="padding:96px 0"><div class="wrap"><span class="eyebrow">404</span><h1>That page took a wrong turn.</h1><p class="lead">The page you're looking for isn't here.</p><div class="btn-row"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-secondary" href="/services.html">Services &amp; Contact</a></div></div></section></main>
 
 
 <footer class="site">
@@ -74,7 +75,7 @@
       <div>
         <h3>Happy Cars Auto Repair</h3>
         <p>2622 Old Lebanon Rd, Suite B<br>Nashville, TN 37214</p>
-        <p><a href="tel:+16150000000">(615) 000-0000</a></p>
+        <p data-phone hidden><a href="tel:+16150000000" data-phone-text>(615) 000-0000</a></p>
       </div>
       <div>
         <h3>Hours</h3>
