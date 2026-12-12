@@ -58,7 +58,7 @@ function updateStatus() {
     el.innerHTML = `<span class="dot ${isOpen ? "open" : "closed"}"></span>${text}`;
     el.hidden = false;
   });
-  document.querySelectorAll(`.week .row[data-day="${day}"]`).forEach((r) => r.classList.add("today"));
+  document.querySelectorAll(`.hours tr[data-day="${day}"]`).forEach((r) => r.classList.add("today"));
 }
 
 function esc(s) {

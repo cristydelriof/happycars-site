@@ -20,10 +20,10 @@
   bump `N` in every HTML file whenever either file changes, so browsers don't mix old styles with new pages.
 - The phone number is written directly into each page (header, hero, visit section, footer, mobile call bar).
   If it changes, search and replace `400-6967` and `+16154006967` across all HTML files.
-- The header, footer, hours chart and closing call band are repeated in every page; keep them in sync when editing.
-- Design: logo yellow (#f7e600) and ink (#16171b), red only as a small accent; Rubik font. The home hero is an inline
-  SVG illustration of the shop (bays, sign, red car). Hours are drawn as bars on a 7am–7pm scale
-  (`left`/`width` are % of that 12-hour span).
+- The header, footer, hours table and closing call band are repeated in every page; keep them in sync when editing.
+- Design (owner-approved): clean white layout, logo yellow + ink, Inter font, hero with the logo. Services are a list
+  with yellow icon circles and dividers, no boxes. Reviews carousel sits on white. The owners didn't like the
+  illustrated hero or dark bands; don't bring them back without asking.
 - Settings at the top of `assets/site.js` (the `EDIT ME` block):
   - `REVIEWS`: the home-page carousel, `{ name?, source, date, text }`, shown in list order. Use the reviewer's **exact**
     wording; "…" marks left-out parts. Never invent or paraphrase reviews. Current set: 5 Google reviews (read via
