@@ -24,6 +24,8 @@
 - Design (owner-approved): clean white layout, logo yellow + ink, Inter font, hero with the logo. Services are a list
   with yellow icon circles and dividers, no boxes. Reviews carousel sits on white. The owners didn't like the
   illustrated hero or dark bands; don't bring them back without asking.
+- The "Your neighborhood mechanic" section shows the owners' family photo (`assets/family.jpg`, `family-800.jpg`,
+  metadata stripped) with a yellow offset block behind it. It replaced four stat boxes that repeated the text.
 - Settings at the top of `assets/site.js` (the `EDIT ME` block):
   - `REVIEWS`: the home-page carousel, `{ name?, source, date, text }`, shown in list order. Use the reviewer's **exact**
     wording; "…" marks left-out parts. Never invent or paraphrase reviews. Current set: 5 Google reviews (read via
