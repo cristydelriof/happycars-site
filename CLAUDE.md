@@ -10,7 +10,7 @@
 - Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed (from the Google listing)
 - Services (from public listings): diagnostics, brakes, oil changes/maintenance/tune-ups/tire rotations, engine (timing belts),
   transmission, pre-purchase inspections, general mechanical repair
-- Parking: **coming soon, not operating.** The nav shows "Airport parking · Coming soon" as plain text, not a link.
+- Parking: **coming soon, not operating.** The nav shows "Airport Parking · Coming soon" as plain text, not a link.
   `parking.html` is a noindex "coming soon" page kept only for old links; it's not in the sitemap.
 - Domain registered at Porkbun; DNS points to GitHub Pages
 
