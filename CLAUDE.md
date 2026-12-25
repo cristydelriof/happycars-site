@@ -6,7 +6,7 @@
 - Tone: calm and understated. Don't call the shop "honest" or "trustworthy" in our own words; let the customer reviews say it.
   Don't promise same-day repairs or specific turnaround times.
 - Phone: (615) 400-6967
-- Family-owned; owner Romel Del Rio, 20 years of experience. Cash and card accepted. Across the street from Party Fowl.
+- Family-owned; owner Romel Del Rio, 30 years of experience. Cash and card accepted. Across the street from Party Fowl.
 - Facebook: https://www.facebook.com/HappyCarsRomel/ (linked in the footer and in `sameAs`)
 - Hours (Nashville time): Mon–Fri 8:30am–6pm, Sat 8:30am–5pm, Sun closed (from the Google listing)
 - Services (from public listings): diagnostics, brakes, oil changes/maintenance/tune-ups/tire rotations, engine (timing belts),
